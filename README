@@ -1,0 +1,94 @@
+# Detección de Señales de Tráfico con YOLOv8
+
+Implementación de un modelo de detección de objetos en tiempo real usando YOLOv8s para identificar señales de tráfico turcas. Proyecto académico de visión por computadora.
+
+## Descripción
+
+El modelo detecta 27 clases de señales de tráfico incluyendo señales de dirección obligatoria, prohibición, estacionamiento y semáforos. Entrenado con transfer learning sobre un dataset de 9.488 imágenes anotadas.
+
+## Resultados
+
+| Métrica | Valor |
+|---|---|
+| Precisión | 0.683 |
+| Recall | 0.787 |
+| mAP50 | 0.732 |
+| mAP50-95 | 0.588 |
+| Velocidad de inferencia | 5.9ms/imagen |
+
+## Clases detectadas
+
+27 clases: DUR, DURAK, ENGELLI PARK, GIRILMEZ, ILERI MECBURI, ILERI VE SAGA MECBURI, ILERI VE SOLA MECBURI, ILERIDEN SAGA MECBURI, ILERIDEN SOLA MECBURI, KAVSAK, KIRMIZI ISIK, PARK ETMEK YASAKTIR 1, PARK ETMEK YASAKTIR 2, PARK YERI, SAGA DONULMEZ, SAGA MECBURI, SAGDAN GIDINIZ, SOLA DONULMEZ, SOLA MECBURI, SOLDAN GIDINIZ, YESIL ISIK, Car breaking, Give way to oncoming traffic, object, roundabout, turn left or right only, turn right only.
+
+## Requisitos
+
+- Python 3.11
+- PyTorch 2.5.1 + CUDA 12.1
+- Ultralytics 8.4.61
+
+```bash
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+pip install ultralytics
+```
+
+## Dataset
+
+Descargar desde Roboflow Universe en formato YOLOv8 y colocar en la carpeta `dataset/`:
+
+[yolo yolo yolo Dataset — Roboflow Universe](https://universe.roboflow.com/yolo-yolo-yolo/yolo-yolo-yolo)
+
+La estructura esperada es:
+
+```
+dataset/
+  train/
+    images/
+    labels/
+  valid/
+    images/
+    labels/
+  test/
+    images/
+    labels/
+  data.yaml
+```
+
+## Uso
+
+**Entrenamiento:**
+```bash
+python train.py
+```
+
+**Inferencia sobre imágenes de test:**
+```bash
+python predict.py
+```
+
+**Evaluación con métricas:**
+```bash
+python resultados.py
+```
+
+Los resultados se guardan automáticamente en `runs/detect/`.
+
+## Citación del dataset
+
+```bibtex
+@misc{ yolo-yolo-yolo_dataset,
+  title = { yolo yolo yolo Dataset },
+  type = { Open Source Dataset },
+  author = { yolo yolo yolo },
+  howpublished = { \url{ https://universe.roboflow.com/yolo-yolo-yolo/yolo-yolo-yolo } },
+  url = { https://universe.roboflow.com/yolo-yolo-yolo/yolo-yolo-yolo },
+  journal = { Roboflow Universe },
+  publisher = { Roboflow },
+  year = { 2024 },
+  month = { may },
+  note = { visited on 2026-06-08 },
+}
+```
+
+## Modelo base
+
+YOLOv8s preentrenado en COCO — [Ultralytics YOLOv8](https://github.com/ultralytics/ultralytics)

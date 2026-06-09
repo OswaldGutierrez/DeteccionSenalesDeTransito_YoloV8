@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 27
+names: ['Car breaking', 'DUR', 'DURAK', 'ENGELLI PARK', 'GIRILMEZ', 'Give way to oncoming traffic', 'ILERI MECBURI', 'ILERI VE SAGA MECBURI', 'ILERI VE SOLA MECBURI', 'ILERIDEN SAGA MECBURI', 'ILERIDEN SOLA MECBURI', 'KAVSAK', 'KIRMIZI ISIK', 'PARK ETMEK YASAKTIR 1', 'PARK ETMEK YASAKTIR 2', 'PARK YERI', 'SAGA DONULMEZ', 'SAGA MECBURI', 'SAGDAN GIDINIZ', 'SOLA DONULMEZ', 'SOLA MECBURI', 'SOLDAN GIDINIZ', 'YESIL ISIK', 'object', 'roundabout', 'turn left orright only', 'turn right only']
+
+roboflow:
+  workspace: oswald-david-gutierrez
+  project: yolo-yolo-yolo-0fczy
+  version: dataset
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/oswald-david-gutierrez/yolo-yolo-yolo-0fczy/dataset/dataset

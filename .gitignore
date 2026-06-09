@@ -1,0 +1,15 @@
+# Dataset
+dataset/train/
+dataset/test/
+dataset/valid/
+
+# Entorno virtual
+venv/
+
+# Resultados y modelos entrenados
+runs/
+*.pt
+
+# Archivos temporales Python
+__pycache__/
+*.pyc
